@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { Sun, Moon, Compass, MousePointerClick } from 'lucide-react';
+import { PwaInstallButton } from './PwaInstallButton';
 
 interface TopHudBarProps {
   isDark: boolean;
@@ -50,8 +51,9 @@ export function TopHudBar({
         </div>
       </div>
 
-      {/* Right Telemetry Pill + Theme Toggle */}
+      {/* Right Telemetry Pill + Install App + Theme Toggle */}
       <div className="pointer-events-auto flex items-center gap-2">
+        <PwaInstallButton isDark={isDark} />
         <div
           className={`hidden items-center gap-2 rounded-xl border px-3 py-2 text-xs backdrop-blur-xl md:flex ${
             isDark
@@ -62,7 +64,11 @@ export function TopHudBar({
           <MousePointerClick className="h-3.5 w-3.5 text-sky-400" />
           <span>Click any part to inspect</span>
           <span className="mx-1 opacity-30">|</span>
-          <span className="font-mono text-[11px] text-sky-400">
+          <span
+            className={`font-mono text-[11px] font-semibold ${
+              isDark ? 'text-sky-400' : 'text-sky-600'
+            }`}
+          >
             {buildMode
               ? `BUILD ${currentBuildStep}/11`
               : explodeFactor > 0.02

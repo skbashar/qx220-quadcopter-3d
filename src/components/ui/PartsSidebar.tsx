@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ChevronLeft,
@@ -38,6 +38,12 @@ export function PartsSidebar({
 }: PartsSidebarProps) {
   const [collapsed, setCollapsed] = useState(false);
   const [activeFilter, setActiveFilter] = useState<SubsystemCategory | 'All'>('All');
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      setCollapsed(true);
+    }
+  }, []);
 
   const panelClass = isDark
     ? 'border-slate-700/60 bg-slate-950/75 text-slate-100'

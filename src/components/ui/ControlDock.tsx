@@ -211,7 +211,11 @@ export function ControlDock({
                   aria-label="Exploded View Percentage"
                   className="h-1.5 w-28 sm:w-36 cursor-pointer appearance-none rounded-lg bg-slate-700 accent-sky-400"
                 />
-                <span className="w-10 text-right font-mono text-xs font-semibold text-sky-400">
+                <span
+                  className={`w-10 text-right font-mono text-xs font-semibold ${
+                    isDark ? 'text-sky-400' : 'text-sky-600'
+                  }`}
+                >
                   {Math.round(explodeFactor * 100)}%
                 </span>
               </div>
